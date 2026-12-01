@@ -1,3 +1,11 @@
+# 0.19.0 (Dec 01, 2026)
+* Added `snapstart` variable to configure Lambda SnapStart.
+  * `enabled` (default `false`): when on, the module publishes versions, creates a `live` alias, and points every trigger and ingress at the alias.
+  * `versions_to_keep` (default `3`): how many published versions a deploy keeps.
+* Enabling `snapstart` on a runtime AWS does not support it on fails the plan. Supported runtimes are Java 11 and later, Python 3.12 and later, and .NET 8 and later.
+* Added `lambda_alias` and `lambda_versions_to_keep` outputs. When `lambda_alias` is set, a deploy publishes a new version, waits for it to be ready, and moves the alias to it.
+* With `snapstart` left at its default, existing apps see no resource changes.
+
 # 0.18.0 (Oct 28, 2026)
 * Switched the log reader from an IAM User with static access keys to an IAM Role assumed by the Nullstone agent.
 * `log_reader` and `metrics_reader` outputs are no longer sensitive, so stack members below Architect can view logs and metrics.

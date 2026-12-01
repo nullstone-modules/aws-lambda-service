@@ -17,7 +17,10 @@ resource "aws_lambda_permission" "caps" {
   source_arn             = try(each.value.source_arn, null)
   source_account         = try(each.value.source_account, null)
   event_source_token     = try(each.value.event_source_token, null)
-  qualifier              = try(each.value.qualifier, null)
+  qualifier              = try(each.value.qualifier, local.function_qualifier)
   principal_org_id       = try(each.value.principal_org_id, null)
   function_url_auth_type = try(each.value.function_url_auth_type, null)
+
+  // A permission on the alias cannot be created until the alias exists
+  depends_on = [aws_lambda_alias.live]
 }
