@@ -35,6 +35,21 @@ This application module supports various capabilities to handle execution of a L
 - Trigger: Enable events to execute Lambda (e.g. Cron Trigger, SQS Queue)
 - CLI Execution: `nullstone exec` (See [`exec`](https://docs.nullstone.io/getting-started/cli/docs.html#exec) for more information)
 
+## SnapStart
+
+Set `snapstart = { enabled = true }` to reduce cold start times with [Lambda SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html).
+AWS initializes the function once per deploy, takes a snapshot, and resumes from that snapshot on a cold start.
+
+- **Supported runtimes only.** AWS supports SnapStart on Java 11 and later, Python 3.12 and later, and .NET 8 and later. On any other runtime, the plan fails.
+- **Deploy your code first.** Enable SnapStart after the app has its first deploy. Until then the function runs placeholder code, which AWS may fail to initialize and snapshot.
+- **Traffic goes through an alias.** SnapStart does not apply to `$LATEST`, so this module creates a `live` alias and points every trigger and ingress at it.
+  Each deploy publishes a new version, waits for AWS to snapshot it, then moves the alias. Deploys take longer as a result.
+- **Old versions are removed.** A deploy keeps the newest `snapstart.versions_to_keep` versions (default 3). AWS charges for each stored snapshot and for each restore.
+- **Initialization runs once, not per cold start.** Anything unique or short-lived created during initialization (random seeds, connections, temporary credentials) is shared by every environment restored from the snapshot. Create those in the handler or in an after-restore hook.
+- **Turning it on or off briefly interrupts triggers.** Each trigger and ingress is re-pointed at the alias (or back), so plan the change for a quiet period.
+  With the `aws-lambda-api-gateway` capability, the API itself is recreated during that apply; the URL stays the same, but requests fail until the apply finishes.
+- SnapStart cannot be combined with provisioned concurrency, EFS, or more than 512 MB of ephemeral storage.
+
 ## Logs
 
 Logs are automatically emitted to AWS Cloudwatch Log Group: `/aws/lambda/<function-name>`.

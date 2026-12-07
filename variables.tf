@@ -36,6 +36,32 @@ See https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-features.html#ge
 EOF
 }
 
+variable "snapstart" {
+  type = object({
+    enabled          = optional(bool, false)
+    versions_to_keep = optional(number, 3)
+  })
+  default     = {}
+  nullable    = false
+  description = <<EOF
+Configures Lambda SnapStart, which reduces cold start times.
+AWS initializes the function once per deploy, snapshots it, and resumes from that snapshot on a cold start.
+
+`enabled` turns SnapStart on. AWS supports it on these runtimes only: Java 11 and later, Python 3.12 and later, and .NET 8 and later.
+Deploys take longer because AWS snapshots each new version before it receives traffic.
+AWS charges for each stored snapshot and for each restore.
+
+`versions_to_keep` is the number of published versions to keep, including the one receiving traffic.
+Each deploy publishes a new version and removes older ones beyond this count.
+Every kept version has a stored snapshot that AWS charges for.
+EOF
+
+  validation {
+    condition     = var.snapstart.versions_to_keep >= 1
+    error_message = "snapstart.versions_to_keep must be at least 1."
+  }
+}
+
 variable "alert_thresholds" {
   type = object({
     error_rate = optional(number, 5)
