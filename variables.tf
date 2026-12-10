@@ -18,7 +18,7 @@ The maximum this can be set is 900 seconds (15 minutes).
 EOF
 }
 
-variable "reserved_concurrent_executions" {
+variable "reserved_concurrency" {
   type        = number
   default     = 100
   nullable    = false
@@ -29,8 +29,8 @@ AWS keeps 100 executions unreserved in each account, so the apply fails if the a
 EOF
 
   validation {
-    condition     = var.reserved_concurrent_executions >= -1 && floor(var.reserved_concurrent_executions) == var.reserved_concurrent_executions
-    error_message = "reserved_concurrent_executions must be a whole number of -1 or greater."
+    condition     = var.reserved_concurrency >= -1 && floor(var.reserved_concurrency) == var.reserved_concurrency
+    error_message = "reserved_concurrency must be a whole number of -1 or greater."
   }
 }
 

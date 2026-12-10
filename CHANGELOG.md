@@ -1,3 +1,6 @@
+# 0.19.2 (Dec 10, 2026)
+* Renamed `reserved_concurrent_executions` variable to `reserved_concurrency` to match `aws-lambda-container-service`. The default is still `100`.
+
 # 0.19.1 (Dec 10, 2026)
 * Added `reserved_concurrent_executions` variable (default `100`). Set to `-1` to reserve none.
 * With the variable left at its default, existing apps see no resource changes.
