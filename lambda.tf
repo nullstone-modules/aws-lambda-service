@@ -26,7 +26,7 @@ resource "aws_lambda_function" "this" {
   tags                           = local.tags
   s3_bucket                      = aws_s3_bucket.artifacts.bucket
   s3_key                         = local.has_artifact ? local.artifact_key : aws_s3_object.placeholder.key
-  reserved_concurrent_executions = 100
+  reserved_concurrent_executions = var.reserved_concurrent_executions
   kms_key_arn                    = module.scaffold.kms_key.arn
   publish                        = var.snapstart.enabled
 

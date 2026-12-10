@@ -18,6 +18,22 @@ The maximum this can be set is 900 seconds (15 minutes).
 EOF
 }
 
+variable "reserved_concurrent_executions" {
+  type        = number
+  default     = 100
+  nullable    = false
+  description = <<EOF
+The number of concurrent executions reserved for the service, which is also the most it can run at once.
+Set to -1 to reserve none and share the account's unreserved concurrency. Set to 0 to stop all invocations.
+AWS keeps 100 executions unreserved in each account, so the apply fails if the account cannot spare this amount.
+EOF
+
+  validation {
+    condition     = var.reserved_concurrent_executions >= -1 && floor(var.reserved_concurrent_executions) == var.reserved_concurrent_executions
+    error_message = "reserved_concurrent_executions must be a whole number of -1 or greater."
+  }
+}
+
 variable "runtime" {
   type        = string
   description = <<EOF

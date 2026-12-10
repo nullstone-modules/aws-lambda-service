@@ -1,3 +1,7 @@
+# 0.19.1 (Dec 10, 2026)
+* Added `reserved_concurrent_executions` variable (default `100`). Set to `-1` to reserve none.
+* With the variable left at its default, existing apps see no resource changes.
+
 # 0.19.0 (Dec 07, 2026)
 * Added `snapstart` variable to configure Lambda SnapStart.
   * `enabled` (default `false`): when on, the module publishes versions, creates a `live` alias, and points every trigger and ingress at the alias.
