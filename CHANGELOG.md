@@ -1,4 +1,4 @@
-# 0.20.0 (Unreleased)
+# 0.20.0 (Dec 15, 2026)
 * Event sources from capabilities can now set batching window, parallelization, retry limit, record age, batch splitting, partial batch responses, and a failure destination.
 * Existing SQS and Kafka triggers see no resource changes.
 
