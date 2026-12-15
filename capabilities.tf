@@ -115,7 +115,16 @@ locals {
         enabled           = true
         batch_size        = null // number
         starting_position = null // string
-        topic             = []   // list(string)
+        topics            = null // jsonencode(list(string))
+
+        // optional, see https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-parameters.html
+        maximum_batching_window_in_seconds = null // number
+        parallelization_factor             = null // number
+        maximum_retry_attempts             = null // number
+        maximum_record_age_in_seconds      = null // number
+        bisect_batch_on_function_error     = null // bool
+        function_response_types            = null // jsonencode(list(string))
+        on_failure_arn                     = null // string
       }
     ]
 

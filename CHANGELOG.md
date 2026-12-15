@@ -1,3 +1,7 @@
+# 0.20.0 (Unreleased)
+* Event sources from capabilities can now set batching window, parallelization, retry limit, record age, batch splitting, partial batch responses, and a failure destination.
+* Existing SQS and Kafka triggers see no resource changes.
+
 # 0.19.2 (Dec 10, 2026)
 * Renamed `reserved_concurrent_executions` variable to `reserved_concurrency` to match `aws-lambda-container-service`. The default is still `100`.
 
